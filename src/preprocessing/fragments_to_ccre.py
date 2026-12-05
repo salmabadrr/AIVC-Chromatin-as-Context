@@ -67,7 +67,8 @@ def main():
     p.add_argument("--library", required=True, help="library name, stored in adata.obs")
     p.add_argument("--group-size", type=int, default=300, help="cells per group (lower it if memory is tight)")
     p.add_argument("--max-cells", type=int, default=None, help="use only the first N cells (for a quick test)")
-    p.add_argument("--min-ccres", type=int, default=500, help="drop cells with fewer accessible cCREs")
+    # 100 is the filter used for EpiAgent's pretraining corpus (Chen et al., bioRxiv 10.1101/2024.12.19.629312)
+    p.add_argument("--min-ccres", type=int, default=100, help="drop cells with fewer accessible cCREs")
     args = p.parse_args()
 
     sys.path.insert(0, args.epiagent_dir)          # use EpiAgent's code as it is
